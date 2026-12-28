@@ -3,26 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My App</title>
+<meta name="theme-color" content="#070b1f">
+<title>ECGrhymes</title>
 <style>
-body{font-family:sans-serif;max-width:500px;margin:auto;padding:24px;background:#fff;color:#2a0d13}
-button{display:block;width:100%;padding:16px;margin:12px 0;font-size:18px;border:0;border-radius:10px;background:#b3122d;color:#fff}
-small{color:#6d4a50}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:17px/1.6 -apple-system,"Segoe UI",sans-serif;color:#dfe6fb;background:#070b1f radial-gradient(120% 520px at 0 430px,#2f5fe0 0,#1c3a9c 35%,transparent 75%) no-repeat}
+svg{display:block;width:100%;height:96px}
+main{max-width:560px;margin:auto;padding:12px 24px 40px}
+h1{font-size:42px;line-height:1.1;margin:8px 0 12px;color:#fff}
+h2{font-size:22px;margin:36px 0 10px;color:#fff}
+p{margin:0 0 14px}
+.lead{font-size:20px;color:#fff}
+button{display:block;width:100%;text-align:left;padding:16px 18px;margin:12px 0;font:inherit;color:#dfe6fb;background:#0d1533;border:1px solid #38488a;border-radius:14px}
+button b{display:block;font-size:19px;color:#fff}
+button.on{background:#2f5fe0;border-color:#8fb0ff;color:#fff}
+ol{margin:0;padding-left:22px}
+li{margin-bottom:8px}
+#out{min-height:28px;color:#fff}
+small{display:block;margin-top:32px;color:#a9b5da;font-size:14px}
 </style>
 </head>
 <body>
-<h1 id="name">My App</h1>
-<p>Learn STEMI through ECGs and angiograms. Choose your level:</p>
-<button onclick="pick('Student')">Student</button>
-<button onclick="pick('Resident')">Resident</button>
-<button onclick="pick('Fellow')">Fellow</button>
-<h2 id="out"></h2>
+<svg role="img" aria-label="ECG strip"><defs><pattern id="e" width="150" height="96" patternUnits="userSpaceOnUse"><path d="M0 60H30q8-12 16 0H58l4 6 7-50 7 60 5-16H94q14-24 28 0H150" fill="none" stroke="#8fb0ff" stroke-width="2.5" stroke-linejoin="round"/></pattern></defs><rect width="100%" height="96" fill="url(#e)"/></svg>
+<main>
+<h1>ECGrhymes</h1>
+<p class="lead">Every ECG tells a story. The angiogram shows how it ends.</p>
+<p>In myocardial infarction, the ECG can localise the occluded vessel before the patient reaches the cath lab. Here you practise that skill one case at a time, and learn the reasoning behind each answer.</p>
+<h2>How it works</h2>
+<ol>
+<li>Read the clinical presentation and the 12-lead ECG.</li>
+<li>Identify the occluded vessel.</li>
+<li>See the angiogram result and the reasoning behind it.</li>
+</ol>
+<h2>Where are you in your journey?</h2>
+<button onclick="pick(this,'Student')"><b>Student</b>Recognise STEMI and localise the wall</button>
+<button onclick="pick(this,'Resident')"><b>Resident</b>Identify the culprit vessel and plan management</button>
+<button onclick="pick(this,'Fellow')"><b>Fellow</b>Localise the segment and avoid the pitfalls</button>
+<p id="out" role="status"></p>
 <small>For education only, not for clinical decisions.</small>
+</main>
 <script>
-var n = decodeURIComponent(location.pathname.split('/')[1] || 'My App').replace(/-/g, ' ');
-document.title = n;
-document.getElementById('name').textContent = n;
-function pick(x){document.getElementById('out').textContent = x + ': no cases yet';}
+function pick(b,x){
+document.querySelectorAll('button').forEach(function(k){k.className=''});
+b.className='on';
+document.getElementById('out').textContent=x+' cases are coming soon.';
+}
 </script>
 </body>
 </html>
