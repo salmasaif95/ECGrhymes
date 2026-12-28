@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardioScope</title>
+<style>
+body{font-family:sans-serif;max-width:500px;margin:auto;padding:24px;background:#fff;color:#2a0d13}
+button{display:block;width:100%;padding:16px;margin:12px 0;font-size:18px;border:0;border-radius:10px;background:#b3122d;color:#fff}
+</style>
+</head>
+<body>
+<h1>CardioScope</h1>
+<p>Learn STEMI through ECGs and angiograms. Choose your level:</p>
+<button onclick="pick('Student')">Student</button>
+<button onclick="pick('Resident')">Resident</button>
+<button onclick="pick('Fellow')">Fellow</button>
+<h2 id="out"></h2>
+<script>
+function pick(x){document.getElementById('out').textContent = x + ': no cases yet';}
+</script>
+</body>
+</html>
